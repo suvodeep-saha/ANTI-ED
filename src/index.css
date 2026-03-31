@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== CSS Variables for Theming ===== */
+:root {
+  --accent-hue: 239;
+  --accent-hex: #6366f1;
+}
+
+/* Dark Mode (default) */
+[data-mode="dark"], :root {
+  --bg: #020617;
+  --bg-surface: #0f172a;
+  --bg-card: rgba(15, 23, 42, 0.6);
+  --bg-card-solid: #0f172a;
+  --bg-input: rgba(15, 23, 42, 0.5);
+  --text: #f1f5f9;
+  --text-muted: rgba(226, 232, 240, 0.5);
+  --text-secondary: rgba(226, 232, 240, 0.7);
+  --border: rgba(99, 102, 241, 0.12);
+  --border-hover: rgba(99, 102, 241, 0.3);
+  --hover-bg: rgba(30, 41, 59, 0.5);
+  --accent: var(--accent-hex);
+  --accent-bg: hsla(var(--accent-hue), 80%, 60%, 0.15);
+  --accent-glow: hsla(var(--accent-hue), 80%, 60%, 0.3);
+  --accent-text: hsla(var(--accent-hue), 80%, 75%, 1);
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: hsla(var(--accent-hue), 80%, 60%, 0.15);
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: hsla(var(--accent-hue), 70%, 45%, 1);
+  --scrollbar-hover: hsla(var(--accent-hue), 70%, 55%, 1);
+  --gradient-text-from: hsla(var(--accent-hue), 80%, 75%, 1);
+  --gradient-text-to: #ec4899;
+}
+
+/* Light Mode */
+[data-mode="light"] {
+  --bg: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-card-solid: #ffffff;
+  --bg-input: rgba(241, 245, 249, 0.8);
+  --text: #0f172a;
+  --text-muted: rgba(15, 23, 42, 0.5);
+  --text-secondary: rgba(15, 23, 42, 0.7);
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: hsla(var(--accent-hue), 70%, 50%, 0.4);
+  --hover-bg: rgba(241, 245, 249, 0.8);
+  --accent: var(--accent-hex);
+  --accent-bg: hsla(var(--accent-hue), 80%, 60%, 0.1);
+  --accent-glow: hsla(var(--accent-hue), 80%, 60%, 0.15);
+  --accent-text: hsla(var(--accent-hue), 70%, 40%, 1);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: hsla(var(--accent-hue), 60%, 55%, 1);
+  --scrollbar-hover: hsla(var(--accent-hue), 60%, 45%, 1);
+  --gradient-text-from: hsla(var(--accent-hue), 70%, 50%, 1);
+  --gradient-text-to: #db2777;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+
+  .glass-light {
+    background: var(--hover-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--gradient-text-from), var(--gradient-text-to), var(--gradient-text-from));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+  }
+
+  .gradient-border {
+    position: relative;
+    border: none;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--accent), var(--gradient-text-to), var(--accent));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white hover:scale-105 active:scale-95 transition-all duration-300;
+    background: var(--accent);
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px var(--accent-glow);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold hover:scale-105 active:scale-95 transition-all duration-300;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--accent-text);
+    backdrop-filter: blur(16px);
+  }
+  .btn-secondary:hover {
+    background: var(--accent-bg);
+  }
+
+  .card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    @apply rounded-2xl p-6 transition-all duration-300;
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+  }
+
+  .card-hover {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    @apply rounded-2xl p-6 transition-all duration-300 hover:transform hover:-translate-y-1;
+  }
+  .card-hover:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 24px var(--accent-glow);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 transition-all duration-300;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+  .input-field:focus {
+    border-color: var(--accent);
+    --tw-ring-color: var(--accent-bg);
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-primary {
+    @apply badge;
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    border: 1px solid var(--border-hover);
+  }
+  .badge-success {
+    @apply badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+  .badge-warning {
+    @apply badge bg-amber-500/20 text-amber-400 border border-amber-500/30;
+  }
+  .badge-pink {
+    @apply badge bg-pink-500/20 text-pink-400 border border-pink-500/30;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold mb-1;
+    color: var(--text);
+  }
+  .section-subtitle {
+    @apply mb-6;
+    color: var(--text-muted);
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
